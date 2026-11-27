@@ -38,7 +38,13 @@ try:
     logger.info(f"Loading tokenizer: {LOCAL_MODEL_ID}...")
     tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL_ID)
 
-    dtype = torch.float16 if device == "cuda" else torch.float32
+    # Memory optimization: float16 on GPU, bfloat16 on CPU if supported
+    if device == "cuda":
+        dtype = torch.float16
+    elif hasattr(torch, "bfloat16"):
+        dtype = torch.bfloat16
+    else:
+        dtype = torch.float32
     logger.info(f"Loading model ({dtype}): {LOCAL_MODEL_ID}...")
     local_model = AutoModelForCausalLM.from_pretrained(
         LOCAL_MODEL_ID,
