@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>NIELIT Deemed to be University AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0b3d91;
+      --primary-hover: #082d6b;
+      --primary-light: #e8effc;
+      --accent: #2563eb;
+      --bg-page: #f1f5f9;
+      --card-bg: #ffffff;
+      --chat-bg: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --bot-bubble: #ffffff;
+      --bot-border: #e2e8f0;
+      --user-bubble: #0b3d91;
+      --user-text: #ffffff;
+      --input-bg: #f8fafc;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    /* Dark Mode Theme */
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: #1e293b;
+      --accent: #60a5fa;
+      --bg-page: #0b0f19;
+      --card-bg: #111827;
+      --chat-bg: #0d131f;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --bot-bubble: #172033;
+      --bot-border: #243048;
+      --user-bubble: #1d4ed8;
+      --user-text: #ffffff;
+      --input-bg: #1e293b;
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 920px;
+      height: 94vh;
+      max-height: 940px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0b3d91 0%, #2563eb 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 8px rgba(11, 61, 145, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #16a34a;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    [data-theme="dark"] .status-badge {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.3);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-page);
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    #chat-thread {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: var(--chat-bg);
+      scroll-behavior: smooth;
+    }
+
+    .message-row {
+      display: flex;
+      gap: 12px;
+      max-width: 86%;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-row.user-row {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .message-row.bot-row {
+      align-self: flex-start;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .bot-avatar {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .user-avatar {
+      background: var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .bubble-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .bubble {
+      padding: 13px 18px;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      line-height: 1.58;
+      word-wrap: break-word;
+      position: relative;
+    }
+
+    .user-row .bubble {
+      background: var(--user-bubble);
+      color: var(--user-text);
+      border-bottom-right-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bot-row .bubble {
+      background: var(--bot-bubble);
+      color: var(--text-main);
+      border: 1px solid var(--bot-border);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bubble p { margin-bottom: 8px; }
+    .bubble p:last-child { margin-bottom: 0; }
+    .bubble ul { margin: 6px 0 8px 18px; }
+    .bubble li { margin-bottom: 4px; }
+    .bubble a {
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    .user-row .bubble a { color: #93c5fd; }
+    .bubble strong { font-weight: 600; }
+    .bubble h3 { font-size: 0.95rem; margin: 10px 0 4px; font-weight: 600; }
+
+    .sources-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .source-tag {
+      font-size: 0.72rem;
+      background: var(--primary-light);
+      color: var(--accent);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: 500;
+    }
+
+    .bubble-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .user-row .bubble-meta {
+      justify-content: flex-end;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.7;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover { opacity: 1; color: var(--text-main); }
+
+    .typing-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 14px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: pulse 1.4s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .chips-panel {
+      padding: 10px 18px 4px;
+      background: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    form.input-bar {
+      padding: 12px 18px 16px;
+      background: var(--card-bg);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper textarea {
+      width: 100%;
+      min-height: 46px;
+      max-height: 140px;
+      padding: 12px 18px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 24px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--input-bg);
+      outline: none;
+      resize: none;
+      line-height: 1.4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-wrapper textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-circle {
+      color: #ffffff;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(11, 61, 145, 0.25);
+    }
+
+    .send-btn { background: var(--primary); }
+    .send-btn:hover:not(:disabled) { background: var(--primary-hover); transform: scale(1.05); }
+
+    .stop-btn {
+      background: #ef4444;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.25);
+    }
+    .stop-btn:hover { background: #dc2626; transform: scale(1.05); }
+
+    @media (max-width: 640px) {
+      body { padding: 0; }
+      .chat-container { height: 100vh; max-height: 100vh; border-radius: 0; border: none; }
+      .brand-text p { display: none; }
+      .status-badge { font-size: 0.7rem; padding: 3px 8px; }
+      .message-row { max-width: 94%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <header>
+    <div class="brand-group">
+      <div class="logo-badge">NU</div>
+      <div class="brand-text">
+        <h1>NIELIT Deemed University Assistant</h1>
+        <p>Main Campus: Ropar • Under MeitY, Govt. of India</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-badge" id="status-pill" title="Hardware status">
+        <span class="status-dot"></span>
+        <span id="status-label">Local SLM Ready</span>
+      </div>
+      <button class="btn-icon" id="theme-btn" title="Toggle Dark/Light Mode">
+        <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="btn-icon" id="export-btn" title="Download Chat Transcript">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </button>
+      <button class="btn-icon" id="clear-btn" title="Reset Conversation">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="chat-thread"></div>
+
+  <div class="chips-panel" id="chips-panel">
+    <button class="chip" data-query="What is the intake, fee and admission process for B.Tech CSE (AI & ML)?">🎓 B.Tech CSE (AI & ML)</button>
+    <button class="chip" data-query="Who is the Vice Chancellor and Registrar of NIELIT Deemed University?">🏛️ VC & Leadership</button>
+    <button class="chip" data-query="What are the M.Tech specializations and admission criteria?">🔬 M.Tech (CCMT/GATE)</button>
+    <button class="chip" data-query="What are the hostel rent and mess charges on campus?">🏢 Hostel & Mess Charges</button>
+    <button class="chip" data-query="What is the highest and average placement package and who are the recruiters?">💼 Placements (18 LPA)</button>
+    <button class="chip" data-query="What is the admission helpline number and contact email?">📞 Helpline (98156-06485)</button>
+  </div>
+
+  <form class="input-bar" id="chat-form">
+    <div class="input-wrapper">
+      <textarea 
+        id="user-input" 
+        rows="1"
+        placeholder="Ask about B.Tech/M.Tech, fees, hostel, faculty, eligibility (Shift+Enter for newline)..." 
+        autocomplete="off" 
+        maxlength="600" 
+        required
+      ></textarea>
+    </div>
+    <button class="btn-circle send-btn" id="send-button" type="submit" title="Send message">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </form>
+</div>
+
+<script>
+  const chatThread = document.getElementById('chat-thread');
+  const chatForm = document.getElementById('chat-form');
+  const userInput = document.getElementById('user-input');
+  const sendButton = document.getElementById('send-button');
+  const clearBtn = document.getElementById('clear-btn');
+  const exportBtn = document.getElementById('export-btn');
+  const themeBtn = document.getElementById('theme-btn');
+  const statusLabel = document.getElementById('status-label');
+  const statusPill = document.getElementById('status-pill');
+
+  let history = [];
+  let abortController = null;
+  let isGenerating = false;
+
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+
+  async function checkServerStatus() {
+    try {
+      const res = await fetch('/api/status');
+      if (res.ok) {
+        const data = await res.json();
+        const dev = data.device === 'cuda' ? (data.device_name || 'CUDA GPU') : 'CPU';
+        statusLabel.textContent = `Online (${dev})`;
+      }
+    } catch (e) {
+      statusLabel.textContent = 'Offline';
+      statusPill.style.background = '#fef2f2';
+      statusPill.style.borderColor = '#fecaca';
+      statusPill.style.color = '#991b1b';
+      statusPill.querySelector('.status-dot').style.background = '#ef4444';
+    }
+  }
+  checkServerStatus();
+
+  userInput.addEventListener('input', () => {
+    userInput.style.height = 'auto';
+    userInput.style.height = Math.min(userInput.scrollHeight, 130) + 'px';
+  });
+
+  userInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!isGenerating) {
+        chatForm.dispatchEvent(new Event('submit'));
+      }
+    }
+  });
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function formatMarkdown(text) {
+    let safe = escapeHtml(text);
+    safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/### (.*?)\n/g, '<h3>$1</h3>');
+    safe = safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    safe = safe.replace(/(\+?91[\-\s]?)?([6-9]\d{4}[\-\s]?\d{5}|\d{5}[\-\s]?\d{5})/g, (match) => {
+      const clean = match.replace(/[\-\s]/g, '');
+      return `<a href="tel:${clean}">${match}</a>`;
+    });
+
+    const lines = safe.split('\n');
+    let inList = false;
+    let formattedHtml = '';
+
+    for (let line of lines) {
+      const trimmed = line.trim();
+      if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+        if (!inList) {
+          formattedHtml += '<ul>';
+          inList = true;
+        }
+        formattedHtml += `<li>${trimmed.substring(2)}</li>`;
+      } else {
+        if (inList) {
+          formattedHtml += '</ul>';
+          inList = false;
+        }
+        if (trimmed.length > 0) {
+          formattedHtml += `<p>${trimmed}</p>`;
+        }
+      }
+    }
+    if (inList) formattedHtml += '</ul>';
+    return formattedHtml || safe;
+  }
+
+  function getTimeString() {
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function speakText(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#•_-]/g, ' ').replace(/\s+/g, ' ');
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.rate = 1.0;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function createMessageRow(role, initialContent = '') {
+    const row = document.createElement('div');
+    row.className = `message-row ${role === 'user' ? 'user-row' : 'bot-row'}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = `avatar ${role === 'user' ? 'user-avatar' : 'bot-avatar'}`;
+    avatar.textContent = role === 'user' ? 'You' : 'NU';
+    row.appendChild(avatar);
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'bubble-wrapper';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = role === 'user' ? escapeHtml(initialContent) : formatMarkdown(initialContent);
+    wrapper.appendChild(bubble);
+
+    const meta = document.createElement('div');
+    meta.className = 'bubble-meta';
+    meta.innerHTML = `<span>${getTimeString()}</span>`;
+
+    if (role === 'assistant') {
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'action-btn';
+      copyBtn.innerHTML = `📋 Copy`;
+      copyBtn.addEventListener('click', () => {
+        const textToCopy = row.dataset.rawText || initialContent;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          copyBtn.innerHTML = `✓ Copied!`;
+          setTimeout(() => { copyBtn.innerHTML = `📋 Copy`; }, 2000);
+        });
+      });
+      meta.appendChild(copyBtn);
+
+      if ('speechSynthesis' in window) {
+        const speakBtn = document.createElement('button');
+        speakBtn.className = 'action-btn';
+        speakBtn.innerHTML = `🔊 Listen`;
+        speakBtn.addEventListener('click', () => {
+          const textToSpeak = row.dataset.rawText || initialContent;
+          speakText(textToSpeak);
+        });
+        meta.appendChild(speakBtn);
+      }
+    }
+    wrapper.appendChild(meta);
+
+    row.appendChild(wrapper);
+    chatThread.appendChild(row);
+    chatThread.scrollTop = chatThread.scrollHeight;
+    return { row, bubble, wrapper };
+  }
+
+  function showTypingIndicator() {
+    const row = document.createElement('div');
+    row.className = 'message-row bot-row typing-row';
+    row.id = 'typing-indicator';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar bot-avatar';
+    avatar.textContent = 'NU';
+    row.appendChild(avatar);
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble typing-box';
+    bubble.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+    row.appendChild(bubble);
+
+    chatThread.appendChild(row);
+    chatThread.scrollTop = chatThread.scrollHeight;
+  }
+
+  function removeTypingIndicator() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  function setGenerationState(generating) {
+    isGenerating = generating;
+    if (generating) {
+      sendButton.className = 'btn-circle stop-btn';
+      sendButton.title = 'Stop generating';
+      sendButton.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+        </svg>
+      `;
+    } else {
+      sendButton.className = 'btn-circle send-btn';
+      sendButton.title = 'Send message';
+      sendButton.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      `;
+      userInput.focus();
+    }
+  }
+
+  async function sendMessage(text) {
+    if (!text || text.trim() === '') return;
+    const cleanText = text.trim();
+
+    createMessageRow('user', cleanText);
+    showTypingIndicator();
+    setGenerationState(true);
+
+    abortController = new AbortController();
+    let accumulatedText = '';
+    let sources = [];
+    let botRowObj = null;
+
+    try {
+      const response = await fetch('/chat/stream', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: cleanText, history: history }),
+        signal: abortController.signal
+      });
+
+      removeTypingIndicator();
+
+      if (!response.ok) {
+        const errJson = await response.json().catch(() => ({}));
+        createMessageRow('assistant', `⚠️ **Error:** ${errJson.error || 'Server error'}`);
+        setGenerationState(false);
+        return;
+      }
+
+      botRowObj = createMessageRow('assistant', '');
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n\n');
+        buffer = lines.pop();
+
+        for (const block of lines) {
+          const line = block.trim();
+          if (line.startsWith('data: ')) {
+            const rawData = line.substring(6).trim();
+            if (rawData === '[DONE]') break;
+            try {
+              const payload = JSON.parse(rawData);
+              if (payload.sources && payload.sources.length > 0) {
+                sources = payload.sources;
+              }
+              if (payload.token) {
+                accumulatedText += payload.token;
+                botRowObj.bubble.innerHTML = formatMarkdown(accumulatedText);
+                botRowObj.row.dataset.rawText = accumulatedText;
+                chatThread.scrollTop = chatThread.scrollHeight;
+              }
+            } catch (e) {
+              console.error('Error parsing SSE chunk:', e);
+            }
+          }
+        }
+      }
+
+      if (sources.length > 0) {
+        const srcContainer = document.createElement('div');
+        srcContainer.className = 'sources-list';
+        sources.forEach(src => {
+          const tag = document.createElement('span');
+          tag.className = 'source-tag';
+          tag.textContent = `📖 ${src}`;
+          srcContainer.appendChild(tag);
+        });
+        botRowObj.bubble.appendChild(srcContainer);
+      }
+
+      history.push(
+        { role: 'user', content: cleanText },
+        { role: 'assistant', content: accumulatedText }
+      );
+      if (history.length > 10) history = history.slice(-10);
+
+    } catch (err) {
+      removeTypingIndicator();
+      if (err.name === 'AbortError') {
+        if (botRowObj) {
+          botRowObj.bubble.innerHTML += '<p style="color:var(--text-muted);font-style:italic;margin-top:6px;">[Generation stopped]</p>';
+        }
+      } else {
+        createMessageRow('assistant', '⚠️ **Connection error.** Please verify the backend is running.');
+      }
+    } finally {
+      setGenerationState(false);
+      abortController = null;
+    }
+  }
+
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (isGenerating) {
+      if (abortController) abortController.abort();
+      setGenerationState(false);
+      return;
+    }
+    const query = userInput.value;
+    userInput.value = '';
+    userInput.style.height = 'auto';
+    sendMessage(query);
+  });
+
+  document.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (isGenerating) return;
+      const q = btn.getAttribute('data-query');
+      sendMessage(q);
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    if (confirm('Start a new conversation? This will clear the current history.')) {
+      if (abortController) abortController.abort();
+      history = [];
+      chatThread.innerHTML = '';
+      initGreeting();
+    }
+  });
+
+  exportBtn.addEventListener('click', () => {
+    if (history.length === 0) {
+      alert('No messages to export yet!');
+      return;
+    }
+    let transcript = `# NIELIT Deemed to be University AI Helpdesk Transcript\nDate: ${new Date().toLocaleString()}\n\n---\n\n`;
+    history.forEach(item => {
+      const speaker = item.role === 'user' ? 'Student / User' : 'NIELIT Assistant';
+      transcript += `### ${speaker}:\n${item.content}\n\n`;
+    });
+    const blob = new Blob([transcript], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nielit_university_chat_${Date.now()}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  function initGreeting() {
+    const greetingText = "Welcome to the **NIELIT Deemed to be University Assistant** (Main Campus: Ropar)! 🎓\n\nI am your official guide for B.Tech (CSE AI & ML), M.Tech, BCA (Honours), PhD admissions, faculty, fees, hostel accommodation, and campus placements. How may I assist you today?";
+    const row = createMessageRow('assistant', greetingText);
+    row.row.dataset.rawText = greetingText;
+  }
+
+  initGreeting();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  nielit-assistant:
+    build: .
+    container_name: nielit_ropar_assistant
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:

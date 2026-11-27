@@ -1,0 +1,93 @@
+[
+  {
+    "id": "university_identity",
+    "title": "NIELIT Deemed to be University Identity & Overview",
+    "category": "Identity",
+    "keywords": ["university name", "who are you", "what is this bot", "deemed university", "meity", "ministry", "about", "nielit"],
+    "text": "NIELIT Deemed to be University (Main Campus: Ropar) is India's only Deemed to be University exclusively dedicated to Electronics & Information Technology under the Ministry of Electronics and Information Technology (MeitY), Government of India. It offers undergraduate, postgraduate, diploma, and doctoral programmes in cutting-edge technology domains."
+  },
+  {
+    "id": "administration_and_leadership",
+    "title": "University Administration & Leadership",
+    "category": "Administration",
+    "keywords": ["vice chancellor", "vc", "head of university", "executive director", "ed", "registrar", "hod", "head of department", "head of training", "dean", "leadership", "administration"],
+    "text": "Key university leadership and administration officials:\n• Vice Chancellor (VC): Dr. Madan Mohan Tripathi\n• Executive Director (ED): Mr. Deepak Wasan\n• Registrar: Dr. Manish Arora (Scientist 'F', academic administration)\n• Head of Training Department (HOD): Mrs. Anita Budhiraja (Scientist 'E')\n• Academic Council: Guided by premier academicians, including senior faculty and experts from IIT Ropar."
+  },
+  {
+    "id": "faculty_members",
+    "title": "Distinguished Faculty and Scientists",
+    "category": "Faculty",
+    "keywords": ["faculty", "professors", "teachers", "staff", "scientists", "manish arora", "anita budhiraja", "sarwan singh", "muneer"],
+    "text": "The faculty at NIELIT Deemed to be University comprises experienced MeitY scientists and researchers:\n• Dr. Manish Arora (Scientist 'F')\n• Mrs. Anita Budhiraja (Scientist 'E')\n• Dr. Sarwan Singh (Scientist 'D')\n• Dr. Muneer Ahmad Dar (Scientist 'D')\nAcademic affairs and curriculum design are formulated in consultation with the Academic Council and experts from IIT Ropar."
+  },
+  {
+    "id": "campus_location_and_transit",
+    "title": "Campus Location and Address",
+    "category": "Location",
+    "keywords": ["location", "address", "campus", "where are you", "reach", "bada phull", "birla farms", "rupnagar", "ropar", "adjacent", "iit ropar"],
+    "text": "• Main Campus Address: Birla Farms, Bada Phull, Rupnagar (Ropar), Punjab - 140001, India. The campus is situated adjacent to the new IIT Ropar campus.\n• Transit: The institute operates bus services connecting the campus directly with the Ropar Bus Stand. Rupnagar Railway Station (RPAR) is approximately 5 km away, and Chandigarh International Airport (IXC) is about 55 km away."
+  },
+  {
+    "id": "contact_and_helpline",
+    "title": "Admission Helplines, Contact Numbers and Portal",
+    "category": "Contact",
+    "keywords": ["contact", "phone", "helpline", "admission number", "call", "mobile", "telephone", "email", "portal", "website", "link"],
+    "text": "• Admission Helpline: 98156-06485 or 01881-257008\n• Official Email: training.chd@nielit.gov.in (Office hours: Monday to Friday, 9:00 AM - 5:30 PM)\n• Official University Website: https://nielit.ac.in and https://www.nielit.gov.in/ropar"
+  },
+  {
+    "id": "academics_btech",
+    "title": "B.Tech in Computer Science & Engineering (AI & ML)",
+    "category": "Academics",
+    "keywords": ["btech", "b.tech", "cse", "ai & ml", "ai ml", "btech course", "undergrad program", "josaa", "csab", "jee main", "intake", "seats", "eligibility", "criteria"],
+    "text": "• Programme: B.Tech in Computer Science & Engineering (Artificial Intelligence & Machine Learning) - 4-Year, AICTE-approved.\n• Total Intake: 60 Seats.\n• Admissions: Primarily through JoSAA / CSAB centralized counseling based on JEE Main Ranks. Any vacant seats are filled via the institute's own entrance test.\n• Eligibility: 10+2 with Physics and Mathematics. Minimum 50% aggregate marks (45% for SC/ST category candidates). A valid JEE Main score is highly recommended.\n• Tuition Fee: Approximately Rs. 50,000 per semester (excluding examination fees and university funds)."
+  },
+  {
+    "id": "academics_mtech",
+    "title": "M.Tech Specializations and Admissions",
+    "category": "Academics",
+    "keywords": ["mtech", "m.tech", "pg specializations", "ccmt", "gate", "mtech admission", "seats", "cyber forensics", "data engineering", "iot"],
+    "text": "• 2-Year M.Tech Specializations:\n  1. Artificial Intelligence\n  2. Data Engineering\n  3. Cyber Forensics & Information Security\n  4. IoT & Sensor Systems\n• Seat Intake: 18 seats per specialization.\n• Admissions: Prioritized through CCMT counseling based on valid GATE scores. Non-GATE candidates are admitted via the Institute Level Entrance Exam.\n• Tuition Fee: Approximately Rs. 35,000 to Rs. 40,000 per semester."
+  },
+  {
+    "id": "new_academic_programs",
+    "title": "BCA (Honours), PhD and Diploma Programmes",
+    "category": "Academics",
+    "keywords": ["bca", "bachelors in computer application", "phd", "research", "doctorate", "diploma", "polytechnic", "nep 2020"],
+    "text": "• BCA (Honours): 4-year undergraduate programme (with 3-year exit option as per NEP 2020) in Artificial Intelligence & Data Science.\n• PhD Programmes: Doctoral research opportunities in Electronics, Computer Science, and Artificial Intelligence. Admission via University Entrance Test and Interview.\n• Polytechnic Diploma: 3-year Diploma in Computer Science & Engineering. Eligibility: 10th pass."
+  },
+  {
+    "id": "hostel_and_mess_charges",
+    "title": "Hostel Accommodation and Mess Charges",
+    "category": "Campus Life",
+    "keywords": ["hostel", "accommodation", "stay", "mess", "hostel fee", "living cost", "boys hostel", "girls hostel", "charges", "rent"],
+    "text": "• On-Campus Hostels: Separate, well-equipped hostel facilities for Boys and Girls on campus with Wi-Fi, Gym, and Common Rooms.\n• Hostel Rent: Rs. 1,600 per month.\n• Mess Charges: Rs. 4,000 - Rs. 4,500 per month (paid directly to the mess contractor).\n• Transport: Institute bus service connects the campus to Ropar Bus Stand."
+  },
+  {
+    "id": "fees_and_scholarships",
+    "title": "Tuition Fees and Scholarships",
+    "category": "Fees",
+    "keywords": ["fee", "fees", "cost", "scholarship", "fee concession", "sc st", "reimbursement", "btech fee", "mtech fee"],
+    "text": "• B.Tech Tuition Fee: ~Rs. 50,000 per semester.\n• M.Tech Tuition Fee: ~Rs. 35,000 - Rs. 40,000 per semester.\n• Scholarships: Government fee reimbursement schemes are available for SC/ST students, along with merit-based scholarships for high-achieving candidates as per central government norms."
+  },
+  {
+    "id": "placements_and_careers",
+    "title": "Placements, Recruiters and Salary Packages",
+    "category": "Placements",
+    "keywords": ["placements", "recruiters", "companies", "highest package", "average package", "salary", "intel", "dell", "wipro", "infosys", "tcs"],
+    "text": "• Placement Highlights: Active Training & Placement Cell with shared industrial linkages in Mohali.\n• Highest Package: Rs. 18 LPA (Cyber Security specialization).\n• Average Package: Rs. 4.5 LPA.\n• Major Recruiters: Intel, Dell, Wipro, Fore Solutions, Infosys, TCS, Tech Mahindra, and regional IT innovators."
+  },
+  {
+    "id": "facilities_and_infrastructure",
+    "title": "Campus Infrastructure and Advanced Labs",
+    "category": "Facilities",
+    "keywords": ["labs", "infrastructure", "ai lab", "gpu servers", "cyber forensics lab", "iot lab", "nkn", "internet"],
+    "text": "• Advanced Laboratories: AI/ML Lab equipped with high-end GPU Servers, dedicated Cyber Forensics Lab, and IoT & Smart Sensor Research Lab.\n• Connectivity: High-speed National Knowledge Network (NKN) 1 Gbps internet connectivity across the entire campus.\n• Amenities: Sports ground, gym, cafeteria, seminar halls, and digital library."
+  },
+  {
+    "id": "non_formal_skill_training",
+    "title": "Non-Formal Skill Courses & Industrial Training",
+    "category": "Skill Training",
+    "keywords": ["skill course", "o level", "a level", "summer training", "industrial training", "internship", "6 month", "short term"],
+    "text": "In addition to university degrees, the center conducts NSQF-aligned non-formal certifications:\n• NIELIT 'O' Level (IT Foundation) & 'A' Level (Advance Diploma in IT).\n• 6-Month Industrial Training and 6-Week Summer Training for B.Tech, BCA, MCA, and Diploma students in AI, Machine Learning, Cyber Security, and IoT."
+  }
+]
