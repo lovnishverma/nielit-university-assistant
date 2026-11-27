@@ -1,7 +1,7 @@
 # 🎓 NIELIT Deemed to be University AI Assistant
 
 <p align="center">
-  <strong>Official AI Helpdesk for NIELIT Deemed to be University (Main Campus: Ropar, Punjab) — India's only Deemed University exclusively dedicated to Electronics & IT under MeitY, Govt. of India.</strong>
+  <strong>AI Helpdesk for NIELIT Deemed to be University (Main Campus: Ropar, Punjab) — India's only Deemed University exclusively dedicated to Electronics & IT under MeitY, Govt. of India.</strong>
 </p>
 
 <p align="center">
