@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nielit-university-assistant
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 -b 0.0.0.0:$PORT app:app --timeout 180
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+    plan: starter
